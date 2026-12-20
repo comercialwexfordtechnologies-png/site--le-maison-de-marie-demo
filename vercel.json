@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/a-clinica", "destination": "/a-clinica.html" },
+    { "source": "/a-clinica/", "destination": "/a-clinica.html" },
+    { "source": "/inicio", "destination": "/index.html" }
+  ]
+}

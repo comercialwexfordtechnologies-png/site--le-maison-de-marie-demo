@@ -367,3 +367,38 @@ html:not(.js) .nav__grupo:focus-within .nav__sub, html:not(.js) .nav__grupo:hove
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* ---------- Transição entre páginas (View Transitions entre documentos + alternativa em JS) ----------
+   Cabeçalho, logotipo e letreiro ficam fixos; o conteúdo sai com fade e 8px para cima, passa por ônix
+   com uma linha dourada fina e a próxima página entra com fade e 8px de baixo. Total ≈ 640ms. */
+@view-transition { navigation: auto; }
+.topo { view-transition-name: lmm-cabecalho; }
+::view-transition {   /* passagem em ônix com a linha dourada abrindo no centro */
+  background: linear-gradient(90deg, transparent, rgba(229, 209, 170, .7), transparent) 50% 50% / 0 1px no-repeat, var(--onix);
+  animation: lmm-vt-linha 640ms cubic-bezier(.4, 0, .2, 1) both;
+}
+@keyframes lmm-vt-linha { 0%, 20% { background-size: 0 1px, auto; } 60%, 100% { background-size: 38vw 1px, auto; } }
+::view-transition-old(root) { animation: lmm-sai 280ms cubic-bezier(.4, 0, .6, 1) both; }
+::view-transition-new(root) { animation: lmm-entra 400ms cubic-bezier(.22, .61, .36, 1) 240ms both; }
+::view-transition-group(lmm-cabecalho) { animation: none; }
+::view-transition-old(lmm-cabecalho) { display: none; }
+::view-transition-new(lmm-cabecalho) { animation: none; }
+::view-transition-image-pair(root) { isolation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+/* linha luminosa da alternativa em JS (mesmo desenho) */
+.lmm-linha {
+  position: fixed; left: 50%; top: 50%; z-index: 60; width: 38vw; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(229, 209, 170, .7), transparent);
+  transform: translate(-50%, 0) scaleX(0); opacity: 0;
+}
+@keyframes lmm-sai { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes lmm-entra { from { opacity: 0; transform: translateY(8px); } }
+@keyframes lmm-linha { 0% { opacity: 0; transform: translate(-50%, 0) scaleX(0); } 45% { opacity: 1; transform: translate(-50%, 0) scaleX(1); } 100% { opacity: 0; transform: translate(-50%, 0) scaleX(1); } }
+/* Alternativa sem View Transitions: saída e entrada do conteúdo (cabeçalho intacto) */
+.lmm-saindo main, .lmm-saindo .rodape { animation: lmm-sai 280ms cubic-bezier(.4, 0, .6, 1) both; }
+.lmm-saindo .lmm-linha, .lmm-entrando .lmm-linha { animation: lmm-linha 560ms cubic-bezier(.4, 0, .2, 1) both; }
+.lmm-entrando main, .lmm-entrando .rodape { animation: lmm-entra 420ms cubic-bezier(.22, .61, .36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .lmm-saindo main, .lmm-saindo .rodape, .lmm-entrando main, .lmm-entrando .rodape, .lmm-linha { animation: none !important; }
+}

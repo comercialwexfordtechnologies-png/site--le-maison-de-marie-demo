@@ -2,6 +2,12 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <!-- Transição entre páginas: letreiro na fase certa desde o primeiro quadro e entrada suave (navegadores sem View Transitions) -->
+  <script>
+    (function(){try{var d=document.documentElement,s=sessionStorage,l=localStorage,dur=matchMedia("(max-width: 899.98px)").matches?64:80,
+    e=parseFloat(s.getItem("lmm-faixa-epoca")),f=l.getItem("lmm-faixa-pausada")==="1"?(parseFloat(l.getItem("lmm-faixa-fase"))||0):(e?((Date.now()-e)/1000)%dur:0);
+    d.style.setProperty("--atraso",(-f).toFixed(2)+"s");if(s.getItem("lmm-transicao")){s.removeItem("lmm-transicao");d.classList.add("lmm-entrando");}}catch(x){}})();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Le Maison de Marie · Estética avançada em Sumaré</title>
   <meta name="description" content="Tratamentos faciais, corporais e SPA para mulheres e homens em Sumaré, SP. Agende pelo WhatsApp.">

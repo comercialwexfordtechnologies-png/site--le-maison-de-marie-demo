@@ -155,3 +155,50 @@
     });
   }
 })();
+
+/* Le Maison de Marie · transição entre páginas e estado do menu ao voltar/avançar.
+   Navegadores com View Transitions entre documentos usam só o CSS (@view-transition); nos demais,
+   o conteúdo sai com fade antes de trocar de página. Respeita prefers-reduced-motion. */
+(function () {
+  "use strict";
+  var raiz = document.documentElement;
+  var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var nativo = "CSSViewTransitionRule" in window;
+  var linha = document.createElement("span");
+  linha.className = "lmm-linha"; linha.setAttribute("aria-hidden", "true");
+  document.body.appendChild(linha);
+
+  function interna(a, e) {
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
+    if (a.target && a.target !== "_self" || a.hasAttribute("download")) return null;
+    var url = new URL(a.href, location.href);
+    if (url.origin !== location.origin) return null;
+    var norm = function (c) { return c.replace(/\/index\.html$/, "/"); };
+    if (norm(url.pathname) === norm(location.pathname) && url.search === location.search) return null;  // mesma página: âncora
+    return url;
+  }
+
+  // Fecha o menu do celular antes da troca (o cabeçalho segue fechado e estável na próxima página)
+  window.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    var url = interna(a, e);
+    if (!url) return;
+    var nav = document.getElementById("navegacao"), botao = document.querySelector(".menu-botao");
+    if (nav && nav.classList.contains("aberta") && botao) botao.click();
+    if (nativo || reduzido.matches) return;            // View Transitions nativas (ou sem movimento)
+    e.preventDefault();
+    try { sessionStorage.setItem("lmm-transicao", "1"); } catch (x) {}
+    raiz.classList.add("lmm-saindo");
+    setTimeout(function () { location.href = url.href; }, 280);
+  });
+
+  // Voltar/avançar (cache do navegador): restaura a página sem resíduos da transição ou do menu
+  window.addEventListener("pageshow", function (e) {
+    raiz.classList.remove("lmm-saindo");
+    if (!e.persisted) return;
+    var nav = document.getElementById("navegacao"), botao = document.querySelector(".menu-botao");
+    if (nav && nav.classList.contains("aberta") && botao) botao.click();
+    if (botao) botao.blur();
+  });
+  setTimeout(function () { raiz.classList.remove("lmm-entrando"); }, 700);
+})();
