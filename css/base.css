@@ -368,36 +368,44 @@ html:not(.js) .nav__grupo:focus-within .nav__sub, html:not(.js) .nav__grupo:hove
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 
-/* ---------- Transição entre páginas (View Transitions entre documentos + alternativa em JS) ----------
-   Cabeçalho, logotipo e letreiro ficam fixos; o conteúdo sai com fade e 8px para cima, passa por ônix
-   com uma linha dourada fina e a próxima página entra com fade e 8px de baixo. Total ≈ 640ms. */
+/* ---------- Transição entre páginas (≈700ms) ----------
+   Uma só implementação: View Transitions entre documentos (CSS) e, nos navegadores sem esse recurso,
+   a mesma coreografia em JS (js/nav.js, classes lmm-saindo / lmm-entrando).
+   0–320ms o conteúdo sai (fade + 8px); 200–560ms a linha dourada se abre sobre o ônix;
+   360–700ms a nova página surge (fade + 8px). Cabeçalho, logotipo e letreiro não se movem. */
 @view-transition { navigation: auto; }
 .topo { view-transition-name: lmm-cabecalho; }
-::view-transition {   /* passagem em ônix com a linha dourada abrindo no centro */
-  background: linear-gradient(90deg, transparent, rgba(229, 209, 170, .7), transparent) 50% 50% / 0 1px no-repeat, var(--onix);
-  animation: lmm-vt-linha 640ms cubic-bezier(.4, 0, .2, 1) both;
+::view-transition {
+  background:
+    linear-gradient(90deg, transparent, rgba(229, 209, 170, .95) 50%, transparent) 50% 50% / 0 1px no-repeat,
+    linear-gradient(90deg, transparent, rgba(201, 170, 113, .16) 50%, transparent) 50% 50% / 0 9px no-repeat,
+    var(--onix);
+  animation: lmm-linha-vt 700ms cubic-bezier(.33, 0, .2, 1) both;
 }
-@keyframes lmm-vt-linha { 0%, 20% { background-size: 0 1px, auto; } 60%, 100% { background-size: 38vw 1px, auto; } }
-::view-transition-old(root) { animation: lmm-sai 280ms cubic-bezier(.4, 0, .6, 1) both; }
-::view-transition-new(root) { animation: lmm-entra 400ms cubic-bezier(.22, .61, .36, 1) 240ms both; }
+::view-transition-old(root) { animation: lmm-sai 320ms cubic-bezier(.45, 0, .55, 1) both; }
+::view-transition-new(root) { animation: lmm-entra 340ms cubic-bezier(.22, .61, .36, 1) 360ms both; }
 ::view-transition-group(lmm-cabecalho) { animation: none; }
-::view-transition-old(lmm-cabecalho) { display: none; }
+::view-transition-old(lmm-cabecalho) { animation: none; }   /* o antigo fica por baixo até o novo cobrir: sem lacuna */
 ::view-transition-new(lmm-cabecalho) { animation: none; }
-::view-transition-image-pair(root) { isolation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
-/* linha luminosa da alternativa em JS (mesmo desenho) */
-.lmm-linha {
-  position: fixed; left: 50%; top: 50%; z-index: 60; width: 38vw; height: 1px; pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(229, 209, 170, .7), transparent);
-  transform: translate(-50%, 0) scaleX(0); opacity: 0;
-}
 @keyframes lmm-sai { to { opacity: 0; transform: translateY(-8px); } }
 @keyframes lmm-entra { from { opacity: 0; transform: translateY(8px); } }
-@keyframes lmm-linha { 0% { opacity: 0; transform: translate(-50%, 0) scaleX(0); } 45% { opacity: 1; transform: translate(-50%, 0) scaleX(1); } 100% { opacity: 0; transform: translate(-50%, 0) scaleX(1); } }
-/* Alternativa sem View Transitions: saída e entrada do conteúdo (cabeçalho intacto) */
-.lmm-saindo main, .lmm-saindo .rodape { animation: lmm-sai 280ms cubic-bezier(.4, 0, .6, 1) both; }
-.lmm-saindo .lmm-linha, .lmm-entrando .lmm-linha { animation: lmm-linha 560ms cubic-bezier(.4, 0, .2, 1) both; }
-.lmm-entrando main, .lmm-entrando .rodape { animation: lmm-entra 420ms cubic-bezier(.22, .61, .36, 1) both; }
+@keyframes lmm-linha-vt {
+  0%, 28% { background-size: 0 1px, 0 9px, auto; }
+  80%, 100% { background-size: min(46vw, 520px) 1px, min(46vw, 520px) 9px, auto; }
+}
+/* Alternativa sem View Transitions: mesma coreografia */
+.lmm-linha {
+  position: fixed; left: 50%; top: 50%; z-index: 60; width: min(46vw, 520px); height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(229, 209, 170, .95) 50%, transparent);
+  box-shadow: 0 0 9px rgba(201, 170, 113, .25);
+  transform: translateX(-50%) scaleX(0); opacity: 0;
+}
+@keyframes lmm-linha-abre { from { opacity: 0; transform: translateX(-50%) scaleX(0); } to { opacity: 1; transform: translateX(-50%) scaleX(1); } }
+@keyframes lmm-linha-some { from { opacity: 1; transform: translateX(-50%) scaleX(1); } to { opacity: 0; transform: translateX(-50%) scaleX(1); } }
+.lmm-saindo main, .lmm-saindo .rodape { animation: lmm-sai 320ms cubic-bezier(.45, 0, .55, 1) both; }
+.lmm-saindo .lmm-linha { animation: lmm-linha-abre 300ms cubic-bezier(.33, 0, .2, 1) 120ms both; }
+.lmm-entrando .lmm-linha { animation: lmm-linha-some 320ms ease-out both; }
+.lmm-entrando main, .lmm-entrando .rodape { animation: lmm-entra 340ms cubic-bezier(.22, .61, .36, 1) 40ms both; }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   .lmm-saindo main, .lmm-saindo .rodape, .lmm-entrando main, .lmm-entrando .rodape, .lmm-linha { animation: none !important; }

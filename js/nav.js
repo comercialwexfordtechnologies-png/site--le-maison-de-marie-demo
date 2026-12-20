@@ -189,7 +189,7 @@
     e.preventDefault();
     try { sessionStorage.setItem("lmm-transicao", "1"); } catch (x) {}
     raiz.classList.add("lmm-saindo");
-    setTimeout(function () { location.href = url.href; }, 280);
+    setTimeout(function () { location.href = url.href; }, 340);
   });
 
   // Voltar/avançar (cache do navegador): restaura a página sem resíduos da transição ou do menu
