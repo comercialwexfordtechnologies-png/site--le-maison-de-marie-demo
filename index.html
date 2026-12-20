@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Maison de Marie · Estética avançada em Sumaré</title>
+  <meta name="description" content="Tratamentos faciais, corporais e SPA para mulheres e homens em Sumaré, SP. Agende pelo WhatsApp.">
+  <!-- Prévia de aprovação: fora dos mecanismos de busca -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" type="image/webp" href="img/marca-m-dourada-265.webp">
+
+  <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-latin-500-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-latin-400-normal.woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif"
+        imagesrcset="img/facial-768.avif 768w, img/facial-1152.avif 1152w, img/facial-1536.avif 1536w"
+        imagesizes="(min-width: 1200px) 90vw, 110vw" media="(min-width: 900px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif"
+        imagesrcset="img/facial-movel-480.avif 480w, img/facial-movel-756.avif 756w"
+        imagesizes="100vw" media="(max-width: 899.98px)" fetchpriority="high">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo" id="topo">
+    <div class="topo__barra">
+      <a class="marca" href="#topo" aria-label="Le Maison de Marie, página inicial">
+        <img class="marca__simbolo" src="img/marca-m-dourada-265.webp" srcset="img/marca-m-dourada-265.webp 265w, img/marca-m-dourada.webp 530w"
+             sizes="62px" width="265" height="234" alt="">
+        <span class="marca__nome">Le Maison de Marie</span>
+      </a>
+
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="navegacao">
+        <span class="menu-botao__texto">Menu</span>
+        <span class="menu-botao__icone" aria-hidden="true"></span>
+      </button>
+
+      <!-- Estrutura prevista: Home · A Clínica · Tratamentos (Facial, Corporal, SPA e bem-estar) · Profissionais · Galeria · Contato.
+           Profissionais e Galeria entram quando as páginas existirem (sem links quebrados nesta etapa). -->
+      <nav class="nav" id="navegacao" aria-label="Principal">
+        <ul class="nav__lista">
+          <li><a class="nav__link" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="nav__link" href="a-clinica.html">A Clínica</a></li>
+          <li class="nav__grupo">
+            <button class="nav__link nav__sub-botao" type="button" aria-expanded="false" aria-controls="sub-tratamentos">
+              Tratamentos <span class="nav__seta" aria-hidden="true"></span>
+            </button>
+            <!-- Destinos atuais: lista da Home com a opção já marcada. Trocar pelas páginas próprias quando forem criadas. -->
+            <ul class="nav__sub" id="sub-tratamentos">
+              <li><a href="?tratamento=facial#tratamentos" data-pagina-futura="estetica-facial.html">Estética facial</a></li>
+              <li><a href="?tratamento=corporal#tratamentos" data-pagina-futura="estetica-corporal.html">Estética corporal</a></li>
+              <li><a href="?tratamento=spa#tratamentos" data-pagina-futura="spa-e-bem-estar.html">SPA e bem-estar</a></li>
+              <li class="nav__sub-rodape"><a href="#tratamentos">Todos os tratamentos</a></li>
+            </ul>
+          </li>
+          <li><a class="nav__link" href="#contato">Contato</a></li>
+          <li class="nav__acao">
+            <a class="botao botao--compacto js-wa" data-msg="visita" href="https://wa.me/5519989676932?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Le%20Maison%20de%20Marie%20e%20gostaria%20de%20agendar%20uma%20visita." target="_blank" rel="noopener">Agende sua visita</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="faixa" role="region" aria-label="Destaques da Le Maison de Marie">
+      <svg class="faixa__defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="lmm-folha-luz" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F1E4C6"/><stop offset=".5" stop-color="#D2B47C"/><stop offset="1" stop-color="#A68448"/>
+          </linearGradient>
+          <linearGradient id="lmm-folha-sombra" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#B8975A"/><stop offset="1" stop-color="#7E6236"/>
+          </linearGradient>
+          <symbol id="lmm-folha" viewBox="0 0 24 24">
+            <g transform="rotate(42 12 12) translate(12 12) scale(1.14) translate(-12 -12.4)">
+              <path d="M12 2.2C16.6 6 17.7 11.6 15.6 16.2 14.6 18.4 13.4 19.9 12 21 10.6 19.9 9.4 18.4 8.4 16.2 6.3 11.6 7.4 6 12 2.2Z" fill="url(#lmm-folha-luz)"/>
+              <path d="M12 2.2C7.4 6 6.3 11.6 8.4 16.2 9.4 18.4 10.6 19.9 12 21Z" fill="url(#lmm-folha-sombra)" opacity=".92"/>
+              <path d="M12 3.4V21M12 7.2 14.6 5.6M12 10 15.5 8M12 12.9 15.9 10.9M12 15.8 15.3 14M12 8.4 9.7 6.6M12 11.3 8.8 9.4M12 14.2 8.7 12.4M12 17 9.4 15.6" fill="none" stroke="#F3E7CC" stroke-width=".55" stroke-linecap="round" opacity=".75"/>
+              <path d="M12 21V23.2" stroke="#A68448" stroke-width="1" stroke-linecap="round"/>
+            </g>
+          </symbol>
+        </defs>
+      </svg>
+      <p class="so-leitor">Estética facial, estética corporal, SPA e bem-estar, autocuidado, beleza e equilíbrio.</p>
+      <div class="faixa__janela" aria-hidden="true">
+        <div class="faixa__trilho">
+          <ul class="faixa__grupo"><li class="faixa__item">Estética facial</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">Estética corporal</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">SPA &amp; bem-estar</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">Autocuidado</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">Beleza e equilíbrio</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">Estética facial</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">Estética corporal</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">SPA &amp; bem-estar</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">Autocuidado</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">Beleza e equilíbrio</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li></ul>
+          <ul class="faixa__grupo"><li class="faixa__item">Estética facial</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">Estética corporal</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">SPA &amp; bem-estar</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">Autocuidado</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">Beleza e equilíbrio</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">Estética facial</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">Estética corporal</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">SPA &amp; bem-estar</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">Autocuidado</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li><li class="faixa__item">Beleza e equilíbrio</li><li class="faixa__folha"><svg viewBox="0 0 24 24" focusable="false"><use href="#lmm-folha"/></svg></li></ul>
+        </div>
+      </div>
+      <button class="faixa__pausa" type="button" aria-pressed="false" aria-label="Pausar a faixa animada">
+        <span class="faixa__icone" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1 · Abertura -->
+    <section class="abertura" aria-labelledby="abertura-titulo">
+      <div class="abertura__texto">
+        <p class="sobretitulo">Estética avançada em Sumaré</p>
+        <h1 class="abertura__titulo" id="abertura-titulo">
+          Seu refúgio de <em class="ouro">autocuidado</em> e <span class="sem-quebra">bem-estar.</span>
+        </h1>
+        <p class="abertura__apoio">Tratamentos faciais, corporais e SPA para mulheres e homens.</p>
+        <div class="abertura__acoes">
+          <a class="botao js-wa" data-msg="horarios"
+             href="https://wa.me/5519989676932?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Le%20Maison%20de%20Marie%20e%20gostaria%20de%20consultar%20os%20hor%C3%A1rios%20dispon%C3%ADveis."
+             target="_blank" rel="noopener">
+            Agendar pelo WhatsApp
+            <span class="botao__seta" aria-hidden="true"></span>
+          </a>
+          <a class="link-discreto" href="#tratamentos">Conhecer tratamentos</a>
+        </div>
+        <p class="nota-imagem">Imagem meramente ilustrativa.</p>
+      </div>
+
+      <figure class="abertura__midia">
+        <picture>
+          <source type="image/avif" media="(max-width: 899.98px)"
+                  srcset="img/facial-movel-480.avif 480w, img/facial-movel-756.avif 756w" sizes="100vw">
+          <source type="image/webp" media="(max-width: 899.98px)"
+                  srcset="img/facial-movel-480.webp 480w, img/facial-movel-756.webp 756w" sizes="100vw">
+          <source type="image/avif"
+                  srcset="img/facial-768.avif 768w, img/facial-1152.avif 1152w, img/facial-1536.avif 1536w"
+                  sizes="(min-width: 1200px) 90vw, 110vw">
+          <img class="abertura__foto"
+               src="img/facial-1152.webp"
+               srcset="img/facial-768.webp 768w, img/facial-1152.webp 1152w, img/facial-1536.webp 1536w"
+               sizes="(min-width: 1200px) 90vw, (min-width: 900px) 110vw, 100vw"
+               width="1536" height="1024"
+               fetchpriority="high" decoding="async"
+               alt="Mulher de olhos fechados recebendo massagem facial, com as mãos da profissional apoiadas na testa e no rosto.">
+        </picture>
+        <!-- Lâmina óptica: alternativa estática em CSS + canvas WebGL decorativo -->
+        <span class="lamina-css" aria-hidden="true"></span>
+        <canvas class="lamina-gl" aria-hidden="true"></canvas>
+      </figure>
+    </section>
+
+    <!-- 2 · Tratamentos -->
+    <section class="tratamentos claro" id="tratamentos" aria-labelledby="tratamentos-titulo">
+      <div class="tratamentos__cabeca">
+        <p class="rotulo"><span class="rotulo__num">02</span> Tratamentos</p>
+        <h2 class="titulo-secao" id="tratamentos-titulo">O que você <span class="ouro">procura?</span></h2>
+        <p class="tratamentos__ajuda" id="tratamentos-ajuda">
+          Marque uma ou mais opções. A mensagem é montada abaixo e você decide se envia.
+        </p>
+
+      </div>
+
+      <ul class="opcoes" role="list" aria-describedby="tratamentos-ajuda">
+        <li><button class="opcao" type="button" aria-pressed="false" data-nome="Estética facial"><span class="opcao__num" aria-hidden="true">01</span><span class="opcao__nome">Estética facial</span><span class="opcao__estado"><span class="opcao__selo" aria-hidden="true">Selecionado</span><span class="opcao__marca" aria-hidden="true"></span></span></button></li>
+        <li><button class="opcao" type="button" aria-pressed="false" data-nome="Estética corporal"><span class="opcao__num" aria-hidden="true">02</span><span class="opcao__nome">Estética corporal</span><span class="opcao__estado"><span class="opcao__selo" aria-hidden="true">Selecionado</span><span class="opcao__marca" aria-hidden="true"></span></span></button></li>
+        <li><button class="opcao" type="button" aria-pressed="false" data-nome="SPA"><span class="opcao__num" aria-hidden="true">03</span><span class="opcao__nome">SPA</span><span class="opcao__estado"><span class="opcao__selo" aria-hidden="true">Selecionado</span><span class="opcao__marca" aria-hidden="true"></span></span></button></li>
+        <li><button class="opcao" type="button" aria-pressed="false" data-nome="Botox"><span class="opcao__num" aria-hidden="true">04</span><span class="opcao__nome">Botox</span><span class="opcao__estado"><span class="opcao__selo" aria-hidden="true">Selecionado</span><span class="opcao__marca" aria-hidden="true"></span></span></button></li>
+        <li><button class="opcao" type="button" aria-pressed="false" data-nome="Depilação a laser"><span class="opcao__num" aria-hidden="true">05</span><span class="opcao__nome">Depilação a laser</span><span class="opcao__estado"><span class="opcao__selo" aria-hidden="true">Selecionado</span><span class="opcao__marca" aria-hidden="true"></span></span></button></li>
+        <li><button class="opcao" type="button" aria-pressed="false" data-nome="Preenchimento"><span class="opcao__num" aria-hidden="true">06</span><span class="opcao__nome">Preenchimento</span><span class="opcao__estado"><span class="opcao__selo" aria-hidden="true">Selecionado</span><span class="opcao__marca" aria-hidden="true"></span></span></button></li>
+      </ul>
+      <div class="mensagem" aria-labelledby="mensagem-rotulo">
+        <p class="mensagem__rotulo" id="mensagem-rotulo">
+          Mensagem que será aberta no WhatsApp
+          <span class="mensagem__contagem js-contagem"></span>
+        </p>
+        <blockquote class="mensagem__texto js-mensagem" aria-live="polite">
+          Olá! Vim pelo site da Le Maison de Marie e gostaria de uma orientação para escolher o tratamento ideal para mim.
+        </blockquote>
+        <div class="mensagem__acoes">
+          <a class="botao js-wa-lista"
+             href="https://wa.me/5519989676932?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Le%20Maison%20de%20Marie%20e%20gostaria%20de%20uma%20orienta%C3%A7%C3%A3o%20para%20escolher%20o%20tratamento%20ideal%20para%20mim."
+             target="_blank" rel="noopener">
+            <span class="js-wa-lista-texto">Pedir orientação</span>
+            <span class="botao__seta" aria-hidden="true"></span>
+          </a>
+          <button class="link-acao js-limpar" type="button" hidden>Desfazer escolhas</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Contato -->
+    <section class="contato grafite" id="contato" aria-labelledby="contato-titulo">
+      <div class="contato__intro">
+        <p class="rotulo"><span class="rotulo__num">03</span> Contato</p>
+        <h2 class="titulo-secao contato__cidade" id="contato-titulo">Sumaré, SP</h2>
+        <p class="contato__texto">Fale com a clínica pelo WhatsApp para consultar horários ou pedir a localização.</p>
+      </div>
+
+      <dl class="contato__lista">
+        <div class="contato__item">
+          <dt>WhatsApp</dt>
+          <dd><a class="contato__link js-wa" data-msg="horarios"
+                 href="https://wa.me/5519989676932?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Le%20Maison%20de%20Marie%20e%20gostaria%20de%20consultar%20os%20hor%C3%A1rios%20dispon%C3%ADveis."
+                 target="_blank" rel="noopener">(19) 98967-6932</a></dd>
+        </div>
+        <div class="contato__item">
+          <dt>Instagram</dt>
+          <dd><a class="contato__link" href="https://www.instagram.com/lemaisonmarie.clinicaestetica/"
+                 target="_blank" rel="noopener">@lemaisonmarie<wbr>.clinicaestetica</a></dd>
+        </div>
+        <div class="contato__item contato__item--acoes">
+          <dt>Pelo WhatsApp</dt>
+          <dd class="contato__acoes">
+            <a class="botao js-wa" data-msg="horarios"
+               href="https://wa.me/5519989676932?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Le%20Maison%20de%20Marie%20e%20gostaria%20de%20consultar%20os%20hor%C3%A1rios%20dispon%C3%ADveis."
+               target="_blank" rel="noopener">Consultar horários</a>
+            <a class="botao botao--contorno js-wa" data-msg="localizacao"
+               href="https://wa.me/5519989676932?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Le%20Maison%20de%20Marie%20e%20gostaria%20de%20receber%20a%20localiza%C3%A7%C3%A3o%20da%20cl%C3%ADnica."
+               target="_blank" rel="noopener">Pedir localização</a>
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <img class="rodape__assinatura" src="img/assinatura-dourada.webp" width="1166" height="726" loading="lazy" decoding="async"
+         alt="Le Maison de Marie — Estética avançada">
+    <div class="rodape__linha">
+      <p>Sumaré, SP</p>
+      <nav aria-label="Rodapé">
+        <a href="index.html">Home</a>
+        <a href="a-clinica.html">A Clínica</a>
+        <a href="#tratamentos">Tratamentos</a>
+        <a href="#contato">Contato</a>
+        <a href="https://www.instagram.com/lemaisonmarie.clinicaestetica/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+      <p>© 2026 Le Maison de Marie</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/lamina.js" defer></script>
+</body>
+</html>

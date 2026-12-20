@@ -1,0 +1,276 @@
+/* Le Maison de Marie · página A Clínica (Etapa 2). Depende de base.css. */
+
+.cl-corpo { margin-top: 22px; max-width: 46ch; font-size: clamp(1.0625rem, 1.2vw, 1.1875rem); line-height: 1.65; color: var(--claro-2); }
+.claro .cl-corpo { color: var(--tinta-2); }
+
+/* Transições curvas: seções escuras entram e saem do marfim em arco suave (motivo da lâmina da Home) */
+.curva-base { border-radius: 0 0 50% 50% / 0 0 var(--curva) var(--curva); }
+
+/* ---------- 01 · Abertura institucional ---------- */
+.cl-abertura {
+  position: relative; overflow: hidden; z-index: 1;
+  min-height: clamp(560px, calc(100svh - var(--cabecalho-h)), 860px);
+  display: grid; align-items: center;
+  padding: clamp(64px, 9vh, 120px) var(--margem) calc(clamp(64px, 9vh, 120px) + var(--curva));
+  border-radius: 0 0 50% 50% / 0 0 var(--curva) var(--curva);
+  background:
+    radial-gradient(ellipse 60% 70% at 78% 40%, rgba(201, 170, 113, .07), transparent 70%),
+    var(--onix);
+}
+.cl-abertura__texto { position: relative; z-index: 2; max-width: 760px; }
+.cl-abertura__titulo {
+  margin-top: 22px;
+  font: 500 clamp(3rem, 6.4vw, 6.25rem)/1.04 var(--serifa); letter-spacing: -.015em; color: var(--marfim);
+  max-width: 10.5em; text-wrap: balance;
+}
+.cl-abertura__apoio { margin-top: clamp(22px, 3vh, 34px); max-width: 44ch; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.6; color: var(--claro-2); }
+
+.cl-indice { margin-top: clamp(36px, 6vh, 64px); display: flex; flex-wrap: wrap; gap: 0 30px; border-top: 1px solid var(--linha-escura); padding-top: 12px; }
+.cl-indice a {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
+  color: var(--marfim); text-decoration: none; font-size: .9375rem;
+  background: linear-gradient(var(--dourado), var(--dourado)) 0 calc(50% + .85em) / 0 1px no-repeat;
+  transition: background-size .35s var(--suave);
+}
+.cl-indice a span { font: 500 1.0625rem/1 var(--serifa); color: var(--dourado); }
+.cl-indice a:hover { background-size: 100% 1px; }
+
+
+/* ---------- Viva a experiência: carrossel de vídeos (na abertura, no lugar das folhas 3D) ---------- */
+.cl-videos {
+  position: relative; z-index: 2; justify-self: start;
+  --vw: max(200px, min(58vw, 300px, calc((100svh - var(--cabecalho-h) - 190px) * 9 / 16)));   /* largura do vídeo ativo (9:16) */
+  margin-top: clamp(56px, 8vh, 88px);
+}
+.cl-videos__titulo { font: 500 clamp(2rem, 3vw, 2.75rem)/1.1 var(--serifa); color: var(--marfim); letter-spacing: -.01em; }
+.carrossel { margin-top: clamp(20px, 3vh, 30px); outline: none; }
+.carrossel:focus-visible { outline: 1px solid var(--dourado); outline-offset: 10px; }
+.carrossel__palco {
+  position: relative; width: calc(var(--vw) * 1.62); height: calc(var(--vw) * 16 / 9);
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.carrossel__item {
+  position: absolute; left: 7px; top: 0; width: var(--vw); height: 100%; margin: 0;
+  transform-origin: 0 50%;
+  transform: translateX(var(--x, 0)) scale(var(--s, 1));
+  opacity: var(--o, 1); z-index: var(--z, 1);
+  transition: transform .8s var(--suave), opacity .8s var(--suave), filter .8s var(--suave);
+  filter: brightness(.48) saturate(.85);
+  cursor: pointer;
+}
+.carrossel__item::after {                          /* moldura dourada fina, afastada do vídeo */
+  content: ""; position: absolute; inset: -7px; border: 1px solid rgba(201, 170, 113, .35); pointer-events: none;
+  transition: border-color .8s var(--suave);
+}
+.carrossel__item--ativo { filter: none; cursor: default; }
+.carrossel__item--ativo::after { border-color: var(--dourado); }
+.carrossel__video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--grafite); }
+
+.carrossel__controles {
+  margin-top: 26px; width: calc(var(--vw) * 1.62 + 14px);
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.carrossel__setas, .carrossel__midia { display: flex; gap: 10px; }
+.carrossel__botao {
+  display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; padding: 0;
+  border: 1px solid var(--linha-ouro); background: transparent; color: var(--dourado); cursor: pointer;
+  transition: border-color .3s var(--suave), color .3s var(--suave), background-color .3s var(--suave);
+}
+.carrossel__botao:hover { border-color: var(--dourado); color: var(--dourado-luminoso); background: rgba(201, 170, 113, .08); }
+.carrossel__botao:focus-visible { outline: 1px solid var(--dourado-luminoso); outline-offset: 3px; }
+.carrossel__botao svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.carrossel__botao .icone-tocar { fill: currentColor; stroke: none; width: 18px; height: 18px; }
+.carrossel__botao .icone-pausar, .carrossel__botao[aria-pressed="true"] .icone-tocar { display: none; }
+.carrossel__botao[aria-pressed="true"] .icone-pausar { display: block; }
+.carrossel__botao[data-som] .ondas, .carrossel__botao[data-som][aria-pressed="true"] .mudo { display: none; }
+.carrossel__botao[data-som][aria-pressed="true"] .ondas { display: inline; }
+.carrossel__contador { display: flex; align-items: center; gap: 10px; font: 500 1.0625rem/1 var(--serifa); color: var(--dourado); letter-spacing: .04em; }
+.carrossel__traco { width: 26px; height: 1px; background: var(--linha-ouro); }
+.carrossel--um .carrossel__setas, .carrossel--um .carrossel__contador { visibility: hidden; }
+
+@media (min-width: 1180px) {
+  .cl-abertura { grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(48px, 5vw, 104px); }
+  .cl-videos { margin-top: 0; --vw: clamp(230px, calc(58vh * 9 / 16), 320px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carrossel__item, .carrossel__item::after { transition: none; }
+}
+
+/* ---------- 02 · Nossa essência ---------- */
+.cl-essencia {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 8vw, 140px); align-items: center;
+  position: relative; z-index: 0;
+  margin-top: calc(var(--curva) * -1);
+  padding: calc(clamp(80px, 11vw, 160px) + var(--curva)) var(--margem) calc(clamp(80px, 11vw, 160px) + var(--curva));
+}
+.cl-essencia__figura { position: relative; max-width: 470px; justify-self: end; width: 100%; }
+.cl-essencia__moldura { position: relative; }
+.cl-essencia__moldura::before {   /* moldura champagne deslocada, com leve paralaxe */
+  content: ""; position: absolute; inset: 0; border: 1px solid var(--dourado-profundo);
+  transform: translate3d(calc(22px + var(--par, 0) * 10px), calc(22px - var(--par, 0) * 14px), 0);
+  transition: transform .2s linear;
+}
+.cl-essencia__moldura img, .cl-essencia__moldura picture { position: relative; width: 100%; height: auto; }
+.cl-essencia figcaption { margin-top: 44px; font-size: .75rem; color: var(--tinta-2); }
+.cl-essencia__texto { max-width: 620px; }
+
+.pendente {
+  margin-top: 34px; padding: 16px 20px; max-width: 46ch;
+  border: 1px dashed rgba(110, 86, 49, .5); background: rgba(240, 234, 223, .55);
+  font-size: .9375rem; line-height: 1.5; color: var(--tinta-2);
+}
+.pendente__rotulo { display: block; margin-bottom: 4px; font: 500 .75rem/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--dourado-texto); }
+
+/* ---------- 03 · Para todos (escuro, em forma de lente) ---------- */
+.cl-todos {
+  position: relative; z-index: 1; text-align: center;
+  margin: calc(var(--curva) * -1) 0;
+  padding: calc(clamp(88px, 11vw, 160px) + var(--curva)) var(--margem);
+  border-radius: 50% / var(--curva);
+  background:
+    radial-gradient(ellipse 50% 60% at 50% 55%, rgba(201, 170, 113, .06), transparent 70%),
+    var(--grafite);
+}
+.cl-todos::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  border-top: 1px solid var(--linha-ouro); border-bottom: 1px solid var(--linha-ouro);
+}
+.cl-todos__cabeca .rotulo { justify-content: center; }
+.cl-todos__par {
+  margin: clamp(48px, 7vw, 96px) auto 0; max-width: 1100px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(20px, 4vw, 64px);
+}
+.cl-todos__nome { font: 500 clamp(3rem, 7vw, 6.5rem)/1 var(--serifa); color: var(--marfim); letter-spacing: -.01em; }
+.cl-todos__linha { margin-top: 18px; color: var(--claro-2); font-size: 1rem; }
+.cl-todos__e { font: italic 500 clamp(4rem, 10vw, 9rem)/1 var(--serifa); color: var(--dourado); transform: translateY(-.08em); }
+.cl-todos__lado { padding-top: 28px; border-top: 1px solid var(--linha-escura); }
+.cl-todos__nota { margin: clamp(40px, 6vw, 72px) auto 0; max-width: 40ch; font: italic 500 clamp(1.375rem, 2vw, 1.75rem)/1.35 var(--serifa); color: var(--dourado-luminoso); }
+
+/* ---------- 04 · A experiência ---------- */
+.cl-experiencia { position: relative; z-index: 0; padding: calc(clamp(80px, 11vw, 160px) + var(--curva)) var(--margem) calc(clamp(80px, 11vw, 160px) + var(--curva)); }
+.cl-experiencia__cabeca { max-width: 760px; }
+.cl-galeria {
+  margin-top: clamp(40px, 6vw, 80px);
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px);
+}
+.cl-foto { margin: 0; }
+.cl-foto--a { grid-column: 1 / span 7; grid-row: span 2; aspect-ratio: 4 / 3.4; }
+.cl-foto--b { grid-column: 8 / span 5; aspect-ratio: 5 / 4; }
+.cl-foto--c { grid-column: 8 / span 5; aspect-ratio: 5 / 3; }
+.cl-foto__espaco {
+  position: relative; height: 100%;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 6px;
+  padding: clamp(18px, 2.2vw, 30px);
+  background:
+    linear-gradient(135deg, rgba(201, 170, 113, .10), transparent 55%),
+    var(--marfim-2);
+  outline: 1px solid var(--linha); outline-offset: -1px;
+  transition: background-color .4s ease;
+}
+.cl-foto__espaco::before {   /* moldura interna champagne */
+  content: ""; position: absolute; inset: clamp(10px, 1.2vw, 16px); border: 1px solid rgba(166, 132, 72, .55); pointer-events: none;
+  transition: inset .5s var(--suave);
+}
+.cl-foto:hover .cl-foto__espaco::before { inset: clamp(6px, .8vw, 10px); }
+.cl-foto__num { position: absolute; top: clamp(22px, 2.6vw, 36px); left: clamp(22px, 2.6vw, 36px); font: 500 1.5rem/1 var(--serifa); color: var(--dourado-profundo); }
+.cl-foto__texto { font: 500 clamp(1.375rem, 2vw, 1.875rem)/1.15 var(--serifa); color: var(--tinta); }
+.cl-foto__status { font: 500 .75rem/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--dourado-texto); }
+
+/* ---------- 05 · Conheça nossos tratamentos ---------- */
+.cl-conheca {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 7vw, 120px);
+  position: relative; z-index: 1;
+  margin-top: calc(var(--curva) * -1);
+  padding: calc(clamp(80px, 11vw, 160px) + var(--curva)) var(--margem) calc(clamp(80px, 11vw, 160px) + var(--curva));
+  border-radius: 50% 50% 0 0 / var(--curva) var(--curva) 0 0;
+  background:
+    radial-gradient(ellipse 45% 60% at 85% 30%, rgba(201, 170, 113, .06), transparent 70%),
+    var(--onix);
+}
+.cl-conheca::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border-top: 1px solid var(--linha-ouro); pointer-events: none; }
+.cl-conheca__cabeca { align-self: start; }
+.cl-areas { border-top: 1px solid var(--dourado); }
+.cl-areas li { border-bottom: 1px solid var(--linha-ouro); }
+.cl-area {
+  position: relative; display: grid; grid-template-columns: 3.4rem 1fr auto; align-items: center; gap: 12px;
+  min-height: 112px; padding: 18px 6px 18px 2px; text-decoration: none; color: var(--marfim);
+  transition: padding .4s var(--suave);
+}
+.cl-area::after {   /* fio champagne que cresce na base */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--dourado);
+  transform: scaleX(0); transform-origin: left; transition: transform .55s var(--suave);
+}
+.cl-area:hover, .cl-area:focus-visible { padding-left: 14px; }
+.cl-area:hover::after, .cl-area:focus-visible::after { transform: scaleX(1); }
+.cl-area__num { font: 500 1.5rem/1 var(--serifa); color: var(--dourado); }
+.cl-area__nome { font: 500 clamp(2rem, 3.6vw, 3.25rem)/1.05 var(--serifa); transition: color .3s; }
+.cl-area:hover .cl-area__nome, .cl-area:focus-visible .cl-area__nome { color: var(--dourado-luminoso); }
+.cl-area__seta {
+  position: relative; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--dourado); color: var(--dourado);
+  transition: background-color .35s var(--suave), border-color .35s var(--suave);
+}
+.cl-area__seta::before, .cl-area__seta::after { content: ""; position: absolute; }
+.cl-area__seta::before { left: 14px; right: 14px; top: 50%; height: 1px; background: currentColor; }
+.cl-area__seta::after { right: 14px; top: calc(50% - 4px); width: 8px; height: 8px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+.cl-area:hover .cl-area__seta, .cl-area:focus-visible .cl-area__seta { background: var(--dourado); border-color: var(--dourado); color: var(--onix); }
+.cl-area:focus-visible { outline-offset: -2px; }
+.cl-conheca__tambem {
+  grid-column: 2; margin-top: 28px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; color: var(--claro-2);
+}
+
+/* ---------- 06 · Chamada ---------- */
+.cl-chamada {
+  position: relative; z-index: 2; text-align: center;
+  margin-top: calc(var(--curva) * -1);
+  padding: calc(clamp(88px, 11vw, 160px) + 8px) var(--margem) clamp(80px, 10vw, 140px);
+  border-radius: 50% 50% 0 0 / var(--curva) var(--curva) 0 0;
+  background:
+    radial-gradient(ellipse 55% 70% at 50% 0%, rgba(201, 170, 113, .09), transparent 70%),
+    var(--grafite);
+}
+.cl-chamada::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border-top: 1px solid var(--linha-ouro); pointer-events: none; }
+.cl-chamada .rotulo { justify-content: center; }
+.cl-chamada__titulo { margin-top: 20px; font: 500 clamp(3rem, 7vw, 6.5rem)/1.02 var(--serifa); color: var(--marfim); letter-spacing: -.015em; }
+.cl-chamada__texto { margin: 24px auto 0; max-width: 46ch; color: var(--claro-2); font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); }
+.cl-chamada__acoes { margin-top: 38px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.cl-chamada__dados {
+  margin: clamp(56px, 7vw, 88px) auto 0; max-width: 980px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--dourado);
+}
+.cl-chamada__dados > div { padding: 22px 12px; }
+.cl-chamada__dados > div + div { border-left: 1px solid var(--linha-ouro); }
+.cl-chamada__dados dt { font: 500 .75rem/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--dourado); }
+.cl-chamada__dados dd { margin-top: 8px; font: 500 1.375rem/1.25 var(--serifa); color: var(--dourado-luminoso); overflow-wrap: anywhere; }
+.cl-chamada__dados a {
+  display: inline-flex; align-items: center; min-height: 44px; text-decoration: none;
+  background: linear-gradient(var(--dourado), var(--dourado)) 0 calc(100% - 8px) / 0 1px no-repeat; transition: background-size .35s var(--suave);
+}
+.cl-chamada__dados a:hover { background-size: 100% 1px; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 899.98px) {
+  .cl-abertura { min-height: 0; align-items: start; padding-top: 56px; }
+  .cl-abertura__titulo { font-size: clamp(2.75rem, 11.5vw, 4.25rem); }
+  .cl-indice { gap: 0 22px; }
+
+  .cl-essencia { grid-template-columns: minmax(0, 1fr); }
+  .cl-essencia__figura { justify-self: start; max-width: 380px; width: calc(100% - 22px); order: 2; }
+  .cl-essencia__texto { order: 1; }
+
+  .cl-todos__par { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .cl-todos__e { transform: none; font-size: 4.5rem; }
+
+  .cl-galeria { grid-template-columns: minmax(0, 1fr); }
+  .cl-foto--a, .cl-foto--b, .cl-foto--c { grid-column: auto; grid-row: auto; aspect-ratio: 16 / 10; }
+
+  .cl-conheca { grid-template-columns: minmax(0, 1fr); }
+  .cl-areas { margin-top: 36px; }
+  .cl-area { min-height: 84px; grid-template-columns: 2.6rem 1fr auto; }
+  .cl-area__seta { width: 44px; height: 44px; }
+  .cl-conheca__tambem { grid-column: auto; }
+
+  .cl-chamada__acoes .botao { flex: 1 1 240px; }
+  .cl-chamada__dados { grid-template-columns: minmax(0, 1fr); }
+  .cl-chamada__dados > div + div { border-left: 0; border-top: 1px solid var(--linha-ouro); }
+}
