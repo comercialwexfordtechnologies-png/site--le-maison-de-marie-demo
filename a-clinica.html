@@ -27,9 +27,8 @@
   <header class="topo" id="topo">
     <div class="topo__barra">
       <a class="marca" href="index.html" aria-label="Le Maison de Marie, página inicial">
-        <img class="marca__simbolo" src="img/marca-m-dourada-265.webp" srcset="img/marca-m-dourada-265.webp 265w, img/marca-m-dourada.webp 530w"
-             sizes="62px" width="265" height="234" alt="">
-        <span class="marca__nome">Le Maison de Marie</span>
+        <img class="marca__simbolo marca__simbolo--arco" src="img/logo-arco.webp" width="162" height="180" alt="">
+        <img class="marca__nome marca__nome--img" src="img/logo-nome.webp" width="321" height="150" alt="">
       </a>
 
       <button class="menu-botao" type="button" aria-expanded="false" aria-controls="navegacao">
@@ -55,6 +54,8 @@
               <li class="nav__sub-rodape"><a href="index.html#tratamentos">Todos os tratamentos</a></li>
             </ul>
           </li>
+          <li><span class="nav__link nav__link--breve" aria-disabled="true">Profissionais <small class="nav__breve">Em breve</small></span></li>
+          <li><span class="nav__link nav__link--breve" aria-disabled="true">Galeria <small class="nav__breve">Em breve</small></span></li>
           <li><a class="nav__link" href="#contato">Contato</a></li>
           <li class="nav__acao">
             <a class="botao botao--compacto js-wa" data-msg="visita" href="https://wa.me/5519989676932?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Le%20Maison%20de%20Marie%20e%20gostaria%20de%20agendar%20uma%20visita." target="_blank" rel="noopener">Agende sua visita</a>
@@ -121,27 +122,27 @@
         <div class="carrossel" data-carrossel role="region" aria-roledescription="carrossel" aria-labelledby="videos-titulo" tabindex="0">
           <div class="carrossel__palco">
             <figure class="carrossel__item" role="group" aria-roledescription="vídeo" aria-label="Vídeo 1 de 5">
-              <video class="carrossel__video" muted playsinline loop preload="none" poster="videos/experiencia-01-capa.webp" width="720" height="1280">
+              <video class="carrossel__video" muted playsinline preload="none" poster="videos/experiencia-01-capa.webp" width="720" height="1280">
                 <source src="videos/experiencia-01.mp4" type="video/mp4">
               </video>
             </figure>
             <figure class="carrossel__item" role="group" aria-roledescription="vídeo" aria-label="Vídeo 2 de 5">
-              <video class="carrossel__video" muted playsinline loop preload="none" poster="videos/experiencia-04-capa.webp" width="720" height="1280">
+              <video class="carrossel__video" muted playsinline preload="none" poster="videos/experiencia-04-capa.webp" width="720" height="1280">
                 <source src="videos/experiencia-04.mp4" type="video/mp4">
               </video>
             </figure>
             <figure class="carrossel__item" role="group" aria-roledescription="vídeo" aria-label="Vídeo 3 de 5">
-              <video class="carrossel__video" muted playsinline loop preload="none" poster="videos/experiencia-05-capa.webp" width="720" height="1280">
+              <video class="carrossel__video" muted playsinline preload="none" poster="videos/experiencia-05-capa.webp" width="720" height="1280">
                 <source src="videos/experiencia-05.mp4" type="video/mp4">
               </video>
             </figure>
             <figure class="carrossel__item" role="group" aria-roledescription="vídeo" aria-label="Vídeo 4 de 5">
-              <video class="carrossel__video" muted playsinline loop preload="none" poster="videos/experiencia-03-capa.webp" width="720" height="1280">
+              <video class="carrossel__video" muted playsinline preload="none" poster="videos/experiencia-03-capa.webp" width="720" height="1280">
                 <source src="videos/experiencia-03.mp4" type="video/mp4">
               </video>
             </figure>
             <figure class="carrossel__item" role="group" aria-roledescription="vídeo" aria-label="Vídeo 5 de 5">
-              <video class="carrossel__video" muted playsinline loop preload="none" poster="videos/experiencia-02-capa.webp" width="360" height="640">
+              <video class="carrossel__video" muted playsinline preload="none" poster="videos/experiencia-02-capa.webp" width="360" height="640">
                 <source src="videos/experiencia-02.mp4" type="video/mp4">
               </video>
             </figure>
@@ -155,7 +156,10 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
               </button>
             </div>
-            <p class="carrossel__contador" aria-hidden="true"><span data-atual>01</span><span class="carrossel__traco"></span><span data-total>05</span></p>
+            <div class="carrossel__posicao" aria-hidden="true">
+              <p class="carrossel__contador"><span data-atual>01</span><span class="carrossel__barra">/</span><span data-total>05</span></p>
+              <span class="carrossel__progresso"><span></span></span>
+            </div>
             <div class="carrossel__midia">
               <button class="carrossel__botao" type="button" data-tocar aria-pressed="false" aria-label="Reproduzir vídeo">
                 <svg class="icone-tocar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>
@@ -225,25 +229,30 @@
         <p class="rotulo revelar"><span class="rotulo__num">04</span> A experiência</p>
         <h2 class="titulo-secao revelar" data-atraso="1" id="experiencia-titulo">A experiência Le Maison <span class="sem-quebra">de Marie</span></h2>
         <p class="cl-corpo revelar" data-atraso="2">
-          Esta área vai apresentar os ambientes e as instalações da clínica com fotografias reais.
+          Conheça os ambientes da clínica.
         </p>
       </div>
-      <!-- Trocar cada .cl-foto--vazia por <picture><img …></picture> quando as fotos reais chegarem. -->
-      <div class="cl-galeria">
-        <figure class="cl-foto cl-foto--a cl-foto--vazia revelar" data-pendente="foto">
-          <div class="cl-foto__espaco"><span class="cl-foto__num" aria-hidden="true">01</span>
-            <span class="cl-foto__texto">Fotografia real do ambiente</span>
-            <span class="cl-foto__status">Aguardando material da clínica</span></div>
+      <div class="cl-galeria cl-galeria--fotos">
+        <figure class="cl-foto cl-foto--a revelar">
+          <button class="cl-foto__abrir" type="button" data-ampliar="img/espaco-fachada.webp" data-legenda="Fachada · Conheça nosso espaço" aria-label="Ampliar foto: Fachada">
+            <img src="img/espaco-fachada-720.webp" srcset="img/espaco-fachada-720.webp 720w, img/espaco-fachada.webp 1324w"
+                 sizes="(max-width: 899px) 50vw, 40vw" width="1324" height="1188" alt="Fachada da Le Maison de Marie, em preto, com o logotipo dourado e a entrada com cortina clara" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="cl-foto__legenda"><span class="cl-foto__rotulo">01 · Fachada</span> Conheça nosso espaço.</figcaption>
         </figure>
-        <figure class="cl-foto cl-foto--b cl-foto--vazia revelar" data-atraso="1" data-pendente="foto">
-          <div class="cl-foto__espaco"><span class="cl-foto__num" aria-hidden="true">02</span>
-            <span class="cl-foto__texto">Fotografia real do ambiente</span>
-            <span class="cl-foto__status">Aguardando material da clínica</span></div>
+        <figure class="cl-foto cl-foto--b revelar" data-atraso="1">
+          <button class="cl-foto__abrir" type="button" data-ampliar="img/espaco-recepcao.webp" data-legenda="Recepção · Acolhimento em cada detalhe" aria-label="Ampliar foto: Recepção">
+            <img src="img/espaco-recepcao-720.webp" srcset="img/espaco-recepcao-720.webp 720w, img/espaco-recepcao.webp 1042w"
+                 sizes="(max-width: 899px) 50vw, 40vw" width="1042" height="1160" alt="Recepção com poltrona bege, balcão preto e o nome da clínica em dourado na parede" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="cl-foto__legenda"><span class="cl-foto__rotulo">02 · Recepção</span> Acolhimento em cada detalhe.</figcaption>
         </figure>
-        <figure class="cl-foto cl-foto--c cl-foto--vazia revelar" data-atraso="2" data-pendente="foto">
-          <div class="cl-foto__espaco"><span class="cl-foto__num" aria-hidden="true">03</span>
-            <span class="cl-foto__texto">Detalhe das instalações</span>
-            <span class="cl-foto__status">Aguardando material da clínica</span></div>
+        <figure class="cl-foto cl-foto--c revelar" data-atraso="2">
+          <button class="cl-foto__abrir" type="button" data-ampliar="img/espaco-sala.webp" data-legenda="Sala de procedimentos · Cuidado e conforto" aria-label="Ampliar foto: Sala de procedimentos">
+            <img src="img/espaco-sala-720.webp" srcset="img/espaco-sala-720.webp 720w, img/espaco-sala.webp 1029w"
+                 sizes="(max-width: 899px) 50vw, 40vw" width="1029" height="1529" alt="Sala de procedimentos com maca branca, mocho e luminária com lupa" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="cl-foto__legenda"><span class="cl-foto__rotulo">03 · Sala de procedimentos</span> Cuidado e conforto.</figcaption>
         </figure>
       </div>
     </section>
@@ -314,5 +323,6 @@
   <script src="js/nav.js" defer></script>
   <script src="js/clinica.js" defer></script>
   <script src="js/carrossel.js" defer></script>
+  <script src="js/galeria.js" defer></script>
 </body>
 </html>

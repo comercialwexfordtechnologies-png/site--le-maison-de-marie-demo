@@ -31,6 +31,10 @@
       if (d !== 0 && !videos[i].paused) videos[i].pause();
     });
     eAtual.textContent = dois(ativo + 1);
+    if (barra) {
+      var va = videos[ativo];
+      barra.style.setProperty("--progresso", va.duration ? (va.currentTime / va.duration).toFixed(4) : 0);
+    }
   }
 
   function estado() {
@@ -53,10 +57,15 @@
     estado();
   }
 
-  function ir(i) {
+  var ultimaTroca = 0;
+  function ir(i, automatico) {
     if (n < 2) return;
+    var agora = Date.now();
+    if (automatico && agora - ultimaTroca < 900) return;     // nunca duas trocas automáticas seguidas
+    ultimaTroca = agora;
     videos[ativo].pause();
     ativo = (i + n) % n;
+    if (automatico) { try { videos[ativo].currentTime = 0; } catch (x) {} }   // o próximo começa do início
     posicionar(); atualizar();
     aviso.textContent = "Vídeo " + (ativo + 1) + " de " + n;
   }
@@ -76,8 +85,20 @@
   itens.forEach(function (it, i) {
     it.addEventListener("click", function () { if (i !== ativo && !arrastou) ir(i); });
   });
-  videos.forEach(function (v) {
+  var barra = raiz.querySelector(".carrossel__progresso");
+  videos.forEach(function (v, i) {
     v.addEventListener("play", estado); v.addEventListener("pause", estado);
+    // Ao terminar, segue para o próximo (o último volta ao primeiro); só o selecionado avança
+    v.addEventListener("ended", function () {
+      if (i !== ativo) return;
+      try { v.currentTime = 0; } catch (x) {}
+      if (n < 2) { atualizar(); return; }
+      ir(ativo + 1, true);
+    });
+    v.addEventListener("timeupdate", function () {
+      if (i !== ativo || !barra || !v.duration) return;
+      barra.style.setProperty("--progresso", (v.currentTime / v.duration).toFixed(4));
+    });
   });
 
   raiz.addEventListener("keydown", function (e) {

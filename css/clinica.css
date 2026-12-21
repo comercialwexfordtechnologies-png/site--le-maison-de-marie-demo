@@ -274,3 +274,57 @@
   .cl-chamada__dados { grid-template-columns: minmax(0, 1fr); }
   .cl-chamada__dados > div + div { border-left: 0; border-top: 1px solid var(--linha-ouro); }
 }
+
+/* ---------- A experiência: fotografias dos ambientes ---------- */
+.cl-galeria--fotos { align-items: start; }
+.cl-galeria--fotos .cl-foto { aspect-ratio: auto; grid-row: auto; }
+.cl-galeria--fotos .cl-foto--a { grid-column: 1 / span 6; }
+.cl-galeria--fotos .cl-foto--b { grid-column: 7 / span 3; margin-top: clamp(48px, 7vw, 110px); }
+.cl-galeria--fotos .cl-foto--c { grid-column: 10 / span 3; }
+.cl-foto__abrir { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--marfim-2); cursor: zoom-in; overflow: hidden; }
+.cl-foto__abrir img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 1.2s var(--suave); }
+.cl-foto--a .cl-foto__abrir img { aspect-ratio: 1324 / 1188; }
+.cl-foto--b .cl-foto__abrir img { object-position: 88% 50%; }
+.cl-foto__abrir::after {   /* moldura dourada delicada */
+  content: ""; position: absolute; inset: clamp(10px, 1.2vw, 16px); border: 1px solid rgba(229, 209, 170, .75); pointer-events: none;
+  transition: inset .5s var(--suave);
+}
+.cl-foto__abrir:hover img { transform: scale(1.025); }
+.cl-foto__abrir:hover::after { inset: clamp(6px, .8vw, 10px); }
+.cl-foto__abrir:focus-visible { outline: 1px solid var(--dourado-profundo); outline-offset: 4px; }
+.cl-foto__legenda { margin-top: 14px; font: 500 1.25rem/1.25 var(--serifa); color: var(--tinta); }
+.cl-foto__rotulo { display: block; margin-bottom: 6px; font: 500 .6875rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--dourado-texto); }
+@media (max-width: 899.98px) {
+  .cl-galeria.cl-galeria--fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cl-galeria--fotos .cl-foto--a { grid-column: 1 / -1; }
+  .cl-galeria--fotos .cl-foto--b { grid-column: 1; margin-top: 0; }
+  .cl-galeria--fotos .cl-foto--c { grid-column: 2; }
+  .cl-foto__legenda { font-size: 1.0625rem; }
+}
+/* Ampliação (js/galeria.js) */
+.lightbox { padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; overflow: hidden; }
+.lightbox::backdrop { background: rgba(11, 11, 11, 0); transition: background-color .45s var(--suave); }
+.lightbox.aberto::backdrop { background: rgba(11, 11, 11, .92); }
+.lightbox__palco { position: absolute; inset: 0; display: grid; place-items: center; padding: clamp(56px, 8vh, 90px) clamp(16px, 4vw, 60px); }
+.lightbox__figura { margin: 0; display: grid; justify-items: center; gap: 14px; opacity: 0; transform: scale(.965); transition: opacity .45s var(--suave), transform .55s var(--suave); }
+.lightbox.aberto .lightbox__figura { opacity: 1; transform: none; }
+.lightbox__img { max-width: min(92vw, 1100px); max-height: calc(100vh - 2 * clamp(56px, 8vh, 90px) - 40px); width: auto; height: auto; outline: 1px solid rgba(201, 170, 113, .6); outline-offset: 8px; }
+.lightbox__legenda { font: 500 .75rem/1.3 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--dourado-luminoso); text-align: center; }
+.lightbox__fechar {
+  position: absolute; top: clamp(14px, 2.4vh, 26px); right: clamp(14px, 2.4vw, 30px); z-index: 2;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--linha-ouro); border-radius: 999px; background: rgba(11, 11, 11, .6); color: var(--marfim);
+  font: 500 .8125rem/1 var(--sans); cursor: pointer;
+}
+.lightbox__fechar:hover { border-color: var(--dourado); color: var(--dourado-luminoso); }
+.lightbox__fechar:focus-visible { outline: 1px solid var(--dourado-luminoso); outline-offset: 3px; }
+html.lightbox-aberta { overflow: hidden; }
+
+/* ---------- Carrossel: posição, progresso e controles mais visíveis ---------- */
+.carrossel__botao { border-color: rgba(201, 170, 113, .55); background: rgba(201, 170, 113, .05); color: var(--dourado-luminoso); }
+.carrossel__posicao { display: grid; justify-items: center; gap: 9px; }
+.carrossel__barra { color: rgba(201, 170, 113, .6); font-style: normal; }
+.carrossel__progresso { display: block; width: 64px; height: 1px; background: rgba(201, 170, 113, .22); overflow: hidden; }
+.carrossel__progresso > span { display: block; height: 100%; background: var(--dourado-luminoso); transform-origin: 0 50%; transform: scaleX(var(--progresso, 0)); }
+.carrossel--um .carrossel__posicao { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .lightbox::backdrop, .lightbox__figura { transition: none; } }
