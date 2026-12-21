@@ -6,7 +6,7 @@
   <script>
     (function(){try{var d=document.documentElement,s=sessionStorage,l=localStorage,dur=matchMedia("(max-width: 899.98px)").matches?64:80,
     e=parseFloat(s.getItem("lmm-faixa-epoca")),f=l.getItem("lmm-faixa-pausada")==="1"?(parseFloat(l.getItem("lmm-faixa-fase"))||0):(e?((Date.now()-e)/1000)%dur:0);
-    d.style.setProperty("--atraso",(-f).toFixed(2)+"s");if(s.getItem("lmm-transicao")){s.removeItem("lmm-transicao");d.classList.add("lmm-entrando");}}catch(x){}})();
+    d.style.setProperty("--atraso",(-f).toFixed(2)+"s");if(s.getItem("lmm-transicao")){s.removeItem("lmm-transicao");d.classList.add("lmm-entrando");}}catch(x){}addEventListener("pagereveal",function(e){try{var v=sessionStorage.getItem("lmm-direcao");if(e.viewTransition&&v)e.viewTransition.types.add(v);sessionStorage.removeItem("lmm-direcao");}catch(x){}});})();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Le Maison de Marie · Estética avançada em Sumaré</title>
