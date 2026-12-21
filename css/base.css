@@ -413,8 +413,8 @@ html:not(.js) .nav__grupo:focus-within .nav__sub, html:not(.js) .nav__grupo:hove
 
 
 /* ---------- Logotipo oficial (recortes do emblema da marca) e menus "Em breve" ---------- */
-.marca__simbolo--arco { width: auto; height: 54px; }
-.marca__nome--img { display: block; width: auto; height: 44px; }
+.marca__simbolo--arco { width: auto; height: 59px; }
+.marca__nome--img { display: block; width: auto; height: 48px; }
 .marca:hover .marca__nome--img { filter: brightness(1.08); }
 .nav__link--breve { cursor: default; color: rgba(248, 245, 239, .5); gap: 7px; }
 .nav__link--breve:hover { color: rgba(248, 245, 239, .5); background-size: 0 1px; }
@@ -427,6 +427,7 @@ html:not(.js) .nav__grupo:focus-within .nav__sub, html:not(.js) .nav__grupo:hove
   .nav__breve { display: none; }   /* sem espaço: o tom apagado e o aviso no título indicam "Em breve" */
 }
 @media (max-width: 899.98px) {
-  .marca__simbolo--arco { height: 44px; }
-  .marca__nome--img { height: 35px; }
+  .marca__simbolo--arco { height: 48px; }
+  .marca__nome--img { height: 38px; }
 }
+.rodape__assinatura--logo { width: min(250px, 58vw); height: auto; }
