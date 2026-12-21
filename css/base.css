@@ -431,3 +431,6 @@ html:not(.js) .nav__grupo:focus-within .nav__sub, html:not(.js) .nav__grupo:hove
   .marca__nome--img { height: 38px; }
 }
 .rodape__assinatura--logo { width: min(250px, 58vw); height: auto; }
+/* Cabeçalho: o mesmo logotipo do rodapé (img/logo-vertical.webp), só em tamanho de exibição menor */
+.marca__logo { display: block; width: auto; height: 76px; }
+@media (max-width: 899.98px) { .marca__logo { height: 62px; } }
